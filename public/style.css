@@ -1,0 +1,138 @@
+/* Dark Mode & Improved Layout */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #18191a; /* Dark background */
+  color: #e4e6eb; /* Light text */
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  width: 100%;
+  max-width: 700px;
+  height: calc(100vh - 40px); /* Full height minus padding */
+  background: #242526; /* Dark container background */
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+h1 {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #e4e6eb;
+  font-weight: 600;
+  border-bottom: 1px solid #3a3b3c;
+  padding-bottom: 15px;
+}
+
+.chat-box {
+  flex-grow: 1; /* Take up available space */
+  overflow-y: auto;
+  padding: 10px;
+  background-color: #18191a; /* Match body background */
+  border-radius: 8px;
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* Space between messages */
+}
+
+/* Custom Scrollbar for Dark Mode */
+.chat-box::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-box::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-box::-webkit-scrollbar-thumb {
+  background-color: #4a4c4e;
+  border-radius: 4px;
+}
+
+/* This is the new structure for message alignment */
+.message-wrapper {
+  display: flex;
+  width: 100%;
+}
+
+.message-wrapper.user-wrapper {
+  justify-content: flex-end;
+}
+
+.message-wrapper.bot-wrapper {
+  justify-content: flex-start;
+}
+
+.message {
+  padding: 10px 15px;
+  border-radius: 18px;
+  max-width: 85%;
+  line-height: 1.5;
+  word-wrap: break-word; /* Ensure long words don't overflow */
+}
+
+.message.user {
+  background-color: #005c97; /* A nice blue for user messages */
+  color: white;
+  border-bottom-right-radius: 4px; /* Creates a "tail" on the bubble */
+}
+
+.message.bot {
+  background-color: #3a3b3c; /* Dark gray for bot messages */
+  color: #e4e6eb;
+  border-bottom-left-radius: 4px; /* Creates a "tail" on the bubble */
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid #3a3b3c;
+  padding-top: 15px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 12px 18px;
+  border-radius: 24px;
+  border: 1px solid #3a3b3c;
+  background-color: #3a3b3c; /* Dark input field */
+  color: #e4e6eb; /* Light text */
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+button {
+  padding: 0 20px; /* Adjust padding for consistent height */
+  border: none;
+  background-color: #747574; /* A brighter blue for the button */
+  color: white;
+  border-radius: 24px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
